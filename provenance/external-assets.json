@@ -1,0 +1,26 @@
+[
+  {
+    "source": "index-tts-vllm",
+    "path": "indextts/utils/maskgct/models/codec/facodec/modules/JDC/bst.t7",
+    "sha256": "54dc94364b97e18ac1dfa6287714ed121248cfaac4cfd39d061c6e0a089ef169",
+    "bytes": 21029926
+  },
+  {
+    "source": "index-tts-vllm",
+    "path": "indextts/utils/maskgct/models/tts/maskgct/ckpt/wav2vec2bert_stats.pt",
+    "sha256": "c9c176c2b8850ab2e3ba828bbfa969deaf4566ce55db5f2687b8430b87526ad2",
+    "bytes": 9343
+  },
+  {
+    "source": "index-tts-2.5-native",
+    "path": "indextts/utils/maskgct/models/codec/facodec/modules/JDC/bst.t7",
+    "sha256": "54dc94364b97e18ac1dfa6287714ed121248cfaac4cfd39d061c6e0a089ef169",
+    "bytes": 21029926
+  },
+  {
+    "source": "index-tts-2.5-native",
+    "path": "indextts/utils/maskgct/models/tts/maskgct/ckpt/wav2vec2bert_stats.pt",
+    "sha256": "c9c176c2b8850ab2e3ba828bbfa969deaf4566ce55db5f2687b8430b87526ad2",
+    "bytes": 9343
+  }
+]

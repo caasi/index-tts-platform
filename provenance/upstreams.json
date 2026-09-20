@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "directory": "sources/index-tts-vllm",
+      "upstream": "https://github.com/Ksuriuri/index-tts-vllm",
+      "snapshot_commit": "80f9a29766f86598b55c2c7c9bc664dba675c2d1",
+      "includes_local_modifications": true,
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981"
+    },
+    {
+      "directory": "sources/index-tts-2.5-vllm-omni",
+      "upstream": "https://github.com/vllm-project/vllm-omni",
+      "snapshot_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "includes_local_modifications": true,
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3"
+    },
+    {
+      "directory": "sources/index-tts-2.5-native",
+      "upstream": "https://github.com/index-tts/index-tts",
+      "snapshot_commit": "a371df7d0746a0ae7fdf075798b6b04e34a0132e",
+      "includes_local_modifications": false,
+      "comparison_base_commit": "a371df7d0746a0ae7fdf075798b6b04e34a0132e"
+    }
+  ],
+  "note": "A snapshot commit is a provenance reference, not a claim that the distributed worktree equals that upstream revision. Local changes are included as complete source files. See source-files.json and THIRD_PARTY.md."
+}

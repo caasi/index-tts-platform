@@ -1,0 +1,215 @@
+{
+  "changes": [
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "README.md",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "api_server_v2.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "indextts/audio_utils.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "indextts/gpt/model_vllm_v2.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "indextts/infer_vllm.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "indextts/infer_vllm_v2.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "indextts/streaming.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "test/integration_streaming_v2.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "test/stress_streaming_v2.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "test/test_api_streaming.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "test/test_audio_utils.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "test/test_gpt_streaming.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "test/test_infer_streaming.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "test/test_speaker_cache.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-vllm",
+      "path": "test/test_streaming.py",
+      "comparison_base_commit": "5f9d0244f626f6a51fbbcee8f266d7f8927cf981",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "examples/online_serving/text_to_speech/indextts2/benchmark_streaming.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "recipes/IndexTeam/IndexTTS-2_5.md",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "tests/distributed/omni_connectors/test_chunk_transfer_adapter.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "tests/e2e/online_serving/test_indextts2_streaming_benchmark.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "tests/entrypoints/openai_api/test_serving_speech.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "tests/model_executor/models/indextts2/test_configuration_and_pipeline.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "tests/model_executor/models/indextts2/test_quality_segment_recipe.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "tests/model_executor/models/indextts2/test_s2mel_v2_5.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "tests/model_executor/models/indextts2/test_streaming.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "tests/model_executor/stage_input_processors/test_indextts2.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "vllm_omni/deploy/indextts2_5_quality_segment.yaml",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "vllm_omni/deploy/indextts2_5_streaming.yaml",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "vllm_omni/deploy/indextts2_5_streaming_fast.yaml",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "vllm_omni/deploy/indextts2_5_streaming_fast_concurrent.yaml",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "vllm_omni/deploy/indextts2_5_streaming_index2_aligned.yaml",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "vllm_omni/entrypoints/openai/serving_speech.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "vllm_omni/model_executor/models/indextts2/indextts2_s2mel_decoder.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "vllm_omni/model_executor/models/indextts2/pipeline.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-vllm-omni",
+      "path": "vllm_omni/model_executor/stage_input_processors/indextts2.py",
+      "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
+      "category": "inference_or_regression_change"
+    }
+  ],
+  "distribution_changes": [
+    "Generalized deployment examples and regression text",
+    "Removed infrastructure configuration and all binary assets",
+    "Replaced snapshot landing pages with distribution navigation",
+    "Added valid vLLM-Omni package version fallback for history-free archives",
+    "Preserved complete local inference changes as source, not a partial patch"
+  ]
+}

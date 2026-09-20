@@ -1,0 +1,15 @@
+IndexTTS Platform source distribution
+
+This distribution includes local inference and serving modifications built on
+IndexTTS, the IndexTTS-vLLM fork, vLLM and vLLM-Omni. It is not an official
+release of those projects. Existing copyright notices remain in source files.
+
+New platform management and release utilities are distributed under Apache-2.0.
+This does not replace licenses applying to the source snapshots, model code,
+third-party components, auxiliary model assets, or model weights. See
+THIRD_PARTY.md and the LICENSE files in each source directory.
+
+Any modifications made to the original model in this Derivative Work are not
+endorsed, warranted, or guaranteed by the original right-holder of the original
+model, and the original right-holder disclaims all liability related to this
+Derivative Work.

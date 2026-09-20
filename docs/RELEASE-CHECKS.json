@@ -1,0 +1,47 @@
+{
+  "date": "2026-09-20",
+  "distribution": "index-tts-platform",
+  "original_worktrees_modified": false,
+  "inherited_git_history": false,
+  "tests": {
+    "platform_and_release": 37,
+    "version_2_core": 52,
+    "version_2_api": 18,
+    "version_2_5_core": 106,
+    "version_2_5_api_and_transfer": 399,
+    "total_passed": 612
+  },
+  "python_syntax_files_checked": 1847,
+  "source_files_in_manifest": 1994,
+  "source_python_ast_comparison": {
+    "files_compared": 1834,
+    "differences": [
+      "sources/index-tts-2.5-vllm-omni/setup.py",
+      "sources/index-tts-2.5-vllm-omni/vllm_omni/_version.py",
+      "sources/index-tts-2.5-vllm-omni/tests/entrypoints/openai_api/test_serving_speech.py"
+    ]
+  },
+  "license_files_preserved": true,
+  "first_party_document_links_valid": true,
+  "privacy_audit": {
+    "generic_rules": "passed",
+    "private_external_denylist": "passed",
+    "findings": 0,
+    "scanned_source_files": 2024,
+    "sensitive_terms_embedded_in_report": false
+  },
+  "review": {
+    "specification": "passed",
+    "code_quality": "passed",
+    "findings_resolved": true
+  },
+  "gpu_inference_retested": false,
+  "clean_machine_install_tested": false,
+  "external_asset_download_tested": false,
+  "notes": [
+    "Existing environments used for CPU and mocked API regression tests.",
+    "No running model service was started or stopped.",
+    "Historical benchmark values are not release rerun results.",
+    "Pattern-based privacy scanning is not proof against every possible secret."
+  ]
+}
