@@ -25,6 +25,8 @@ def _streaming_decoder(overlap_frames: int = 2, hop_length: int = 10) -> IndexTT
     decoder._stream_audio_state = {}
     decoder._stream_decode_state = {}
     decoder._stream_forward_count = 0
+    # The tests above the fade tests check slicing alone; the fade tests set this.
+    decoder.tail_fade_ms = 0.0
     return decoder
 
 
@@ -601,3 +603,91 @@ def test_commit_bounded_window_states_cleans_final_and_isolates_live_request():
         decoder._stream_decode_state["req-other"]["mel"],
         torch.full((2, 3), -3.0),
     )
+
+
+# The stop token can be sampled early, so a request can end while its last
+# sample is far from zero (index-tts/index-tts#633). Each request's last audio
+# gets a short fade-out; audio in the middle of a request must not change.
+FADE_SAMPLES = 8
+
+
+def _fading_decoder() -> IndexTTS2S2MelDecoder:
+    decoder = _streaming_decoder(overlap_frames=2, hop_length=10)
+    decoder.tail_fade_ms = 1000.0 * FADE_SAMPLES / 22050
+    return decoder
+
+
+def _stream(decoder: IndexTTS2S2MelDecoder, request_id: str) -> list[torch.Tensor]:
+    full = torch.full((180,), 0.8)
+    first = decoder._slice_streaming_wavs([full[:100].clone()], [_stream_info(request_id)])[0]
+    final = decoder._slice_streaming_wavs([full.clone()], [_stream_info(request_id, finished=True)])[0]
+    return [first, final]
+
+
+def test_final_stream_chunk_fades_to_zero_and_keeps_earlier_audio():
+    plain_first, plain_final = _stream(_streaming_decoder(overlap_frames=2, hop_length=10), "req-plain")
+    first, final = _stream(_fading_decoder(), "req-fade")
+
+    assert torch.equal(first, plain_first)
+    assert final.numel() == plain_final.numel() == 100
+    assert final[-1].abs() < 1e-6
+    assert torch.equal(final[:-FADE_SAMPLES], plain_final[:-FADE_SAMPLES])
+    assert (final[-FADE_SAMPLES:].diff() <= 1e-6).all()
+
+
+def test_decoder_without_the_setting_uses_the_upstream_20_ms():
+    decoder = IndexTTS2S2MelDecoder.__new__(IndexTTS2S2MelDecoder)
+
+    assert decoder._tail_fade_ms() == 20.0
+
+
+def test_nonfinal_stream_chunk_is_not_faded():
+    decoder = _fading_decoder()
+
+    chunk = decoder._slice_streaming_wavs([torch.full((100,), 0.8)], [_stream_info("req-mid")])[0]
+
+    assert torch.equal(chunk, torch.full((80,), 0.8))
+
+
+def test_nonstreaming_output_fades_only_its_tail():
+    decoder = _fading_decoder()
+    waveform = torch.full((123,), -0.5)
+
+    output = decoder._slice_streaming_wavs([waveform], [{}])[0]
+
+    assert output[-1].abs() < 1e-6
+    assert torch.equal(output[:-FADE_SAMPLES], waveform[:-FADE_SAMPLES])
+    assert torch.equal(waveform, torch.full((123,), -0.5)), "the input tensor must not change"
+
+
+def test_terminal_marker_fades_the_flushed_tail_once():
+    decoder = _fading_decoder()
+    decoder._slice_streaming_wavs([torch.full((100,), 0.8)], [_stream_info("req-end")])
+
+    tail = decoder._stream_terminal_tail(_stream_info("req-end"), consume=True)
+
+    assert tail.numel() == 20
+    assert tail[-1].abs() < 1e-6
+    assert torch.equal(tail[:-FADE_SAMPLES], torch.full((20 - FADE_SAMPLES,), 0.8))
+
+
+def test_validation_read_of_terminal_tail_does_not_fade_or_consume():
+    decoder = _fading_decoder()
+    decoder._slice_streaming_wavs([torch.full((100,), 0.8)], [_stream_info("req-peek")])
+
+    peek = decoder._stream_terminal_tail(_stream_info("req-peek"), consume=False)
+
+    assert torch.equal(peek, torch.full((20,), 0.8))
+    assert "req-peek" in decoder._stream_audio_state
+
+
+def test_final_chunk_shorter_than_the_fade_is_faded_whole():
+    decoder = _fading_decoder()
+    decoder.tail_fade_ms = 1000.0 * 64 / 22050
+
+    decoder._slice_streaming_wavs([torch.full((100,), 0.8)], [_stream_info("req-short")])
+    final = decoder._slice_streaming_wavs([torch.full((100,), 0.8)], [_stream_info("req-short", finished=True)])[0]
+
+    assert final.numel() == 20
+    assert final[0] == pytest.approx(0.8, abs=1e-6)
+    assert final[-1].abs() < 1e-6

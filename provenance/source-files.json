@@ -1874,7 +1874,7 @@
   {
     "path": "sources/index-tts-2.5-vllm-omni/tests/model_executor/models/indextts2/test_s2mel_v2_5.py",
     "snapshot_sha256": "f510664f019458f567bd223db431d17974f1b904518a2c46665bfea42d7fb8cc",
-    "distribution_sha256": "58c6573cd91143df4fc9be62cf13c8536b31d00ed51add43511bf6987b6d7500",
+    "distribution_sha256": "680633a0d3cc7b92d474b20849755f26c1a2b81317b687f99526c7e918f19bf9",
     "distribution_modified": true
   },
   {
@@ -1886,7 +1886,7 @@
   {
     "path": "sources/index-tts-2.5-vllm-omni/tests/model_executor/models/indextts2/test_streaming.py",
     "snapshot_sha256": "607340bd4307fa300f5bd2d7bb4149a99d000da243886c6356dac92ba88b5c95",
-    "distribution_sha256": "5148398da0160b29498f604a5236c99252d109e720da787a2dddfac5d96914ff",
+    "distribution_sha256": "c60e0b5b12810dcecf9d7a8a7263bc70d55ef403c067aa0130b3d28ceb42934c",
     "distribution_modified": true
   },
   {
@@ -8222,7 +8222,7 @@
   {
     "path": "sources/index-tts-2.5-vllm-omni/vllm_omni/model_executor/models/indextts2/indextts2_s2mel_decoder.py",
     "snapshot_sha256": "b48d8a9e427aeaba23cb3252f678dd7dd5420c159c4810c28bc559d17232cdb2",
-    "distribution_sha256": "95a4041349a97b9c4c1c971b641ebcb6e7d843262af0cdc0ad267abc710ce5fd",
+    "distribution_sha256": "cf547736f82c4ebb4b06b30aab7da161131b73d9daf8d7c6b7d0bdeceb507216",
     "distribution_modified": true
   },
   {

@@ -253,6 +253,8 @@ def test_index2_pcm_policy_matches_reference_including_short_final_tail():
     decoder.streaming_pcm_policy = "index2_equal_power"
     decoder._stream_audio_state = {}
     decoder._stream_forward_count = 0
+    # The reference smoother has no tail fade; test_streaming.py covers the fade.
+    decoder.tail_fade_ms = 0.0
     for length, final in [(100,False), (140,False), (210,False), (170,True)]:
         waveform = torch.linspace(-1,1,length)
         expected = smoother.push(waveform, is_final=final)
