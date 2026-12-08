@@ -44,6 +44,27 @@ from .s2mel.modules.flow_matching import build_cfm_unpad_data
 logger = init_logger(__name__)
 
 
+# The stop token is sampled, so it can come early and end a request while its
+# last sample is far from zero (index-tts/index-tts#633). The step plays as a
+# click. Upstream index-tts#806 ramps the last 20 ms of each output to zero; a
+# tail that is already silent stays the same. Here the ramp goes on the last
+# audio of each request only: a fade in the middle of a stream would be audible.
+TAIL_FADE_MS = 20.0
+OUTPUT_SAMPLE_RATE = 22050
+
+
+def _fade_out_tail(wav: torch.Tensor, fade_ms: float) -> torch.Tensor:
+    """Return a copy of ``wav`` whose last ``fade_ms`` ramp to zero (raised cosine)."""
+    n = min(int(OUTPUT_SAMPLE_RATE * fade_ms / 1000.0), wav.shape[-1])
+    if n <= 1:
+        return wav
+    # A raised cosine has zero slope at both ends, so the ramp adds no new kink.
+    ramp = 0.5 * (1.0 + torch.cos(torch.linspace(0.0, math.pi, n, device=wav.device)))
+    out = wav.clone()
+    out[..., -n:] = (out[..., -n:].float() * ramp).to(wav.dtype)
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Lazy loaders for external models
 # ---------------------------------------------------------------------------
@@ -858,9 +879,13 @@ class IndexTTS2S2MelDecoder(nn.Module):
             raise RuntimeError(f"IndexTTS terminal stream state has an invalid waveform tail: req={request_id}")
         output = tail.detach().float().reshape(-1).clone()
         if consume:
+            output = _fade_out_tail(output, self._tail_fade_ms())
             self._stream_audio_state.pop(request_id, None)
             self._stream_decode_state.pop(request_id, None)
         return output
+
+    def _tail_fade_ms(self) -> float:
+        return float(getattr(self, "tail_fade_ms", TAIL_FADE_MS))
 
     @staticmethod
     def _audio_output(wavs: list[torch.Tensor]) -> OmniOutput:
@@ -1396,7 +1421,7 @@ class IndexTTS2S2MelDecoder(nn.Module):
             if request_id is None:
                 if "stream_finished" in info or "req_id" in info:
                     raise ValueError("IndexTTS streaming payload is missing a non-empty req_id")
-                outputs.append(waveform)
+                outputs.append(_fade_out_tail(waveform, self._tail_fade_ms()))
                 continue
 
             is_final = self._stream_finished(info)
@@ -1453,6 +1478,8 @@ class IndexTTS2S2MelDecoder(nn.Module):
 
             state["committed_samples"] = stable_end
             state["tail"] = audio[stable_end:].detach().clone()
+            if is_final:
+                chunk = _fade_out_tail(chunk, self._tail_fade_ms())
             outputs.append(chunk)
             if is_final:
                 self._stream_audio_state.pop(request_id, None)
