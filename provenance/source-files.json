@@ -422,20 +422,20 @@
   {
     "path": "sources/index-tts-2.5-native/indextts/infer.py",
     "snapshot_sha256": "fa28b9a77be0c44e40b81036b94b0114410a35cac809001fe9629ecb5ee0abac",
-    "distribution_sha256": "fa28b9a77be0c44e40b81036b94b0114410a35cac809001fe9629ecb5ee0abac",
-    "distribution_modified": false
+    "distribution_sha256": "1a8f5a4f81836856862cf335903eb5ca525adf94490a7d3f221b161270941dff",
+    "distribution_modified": true
   },
   {
     "path": "sources/index-tts-2.5-native/indextts/infer_v2.py",
     "snapshot_sha256": "2da43c0223522c88c9ceb1310acbd6953edc86a6adbf7bd17c9adc4686a2b92b",
-    "distribution_sha256": "2da43c0223522c88c9ceb1310acbd6953edc86a6adbf7bd17c9adc4686a2b92b",
-    "distribution_modified": false
+    "distribution_sha256": "e060c00c09deb6efa84026d2b24c101ec73d6715e42e2c525873aaba38c83d30",
+    "distribution_modified": true
   },
   {
     "path": "sources/index-tts-2.5-native/indextts/infer_v2_5.py",
     "snapshot_sha256": "f7cb47ffa9610e4980784d61a8bbb98c2b787b5901ef37d2d49fc54eb9684914",
-    "distribution_sha256": "f7cb47ffa9610e4980784d61a8bbb98c2b787b5901ef37d2d49fc54eb9684914",
-    "distribution_modified": false
+    "distribution_sha256": "9ae17c61517bec264f02b21de795ba1fbf9f1a8252874d999ca146abdd099795",
+    "distribution_modified": true
   },
   {
     "path": "sources/index-tts-2.5-native/indextts/s2mel/dac/__init__.py",
@@ -944,8 +944,8 @@
   {
     "path": "sources/index-tts-2.5-native/indextts/utils/common.py",
     "snapshot_sha256": "fdb2efb55768b8eeff89346ff3fb9e8b72ab5b9ea9e1f67434fa8e409ac9fc60",
-    "distribution_sha256": "fdb2efb55768b8eeff89346ff3fb9e8b72ab5b9ea9e1f67434fa8e409ac9fc60",
-    "distribution_modified": false
+    "distribution_sha256": "3397e17be13161a3149158b1d8c06ca41318566e01db4065266265813d604a4c",
+    "distribution_modified": true
   },
   {
     "path": "sources/index-tts-2.5-native/indextts/utils/examples_downloader.py",
@@ -1438,6 +1438,12 @@
     "snapshot_sha256": "042f6a1cb58ec505003b6f071ea6f9553199e702ed9e605d257863687a26c8a8",
     "distribution_sha256": "042f6a1cb58ec505003b6f071ea6f9553199e702ed9e605d257863687a26c8a8",
     "distribution_modified": false
+  },
+  {
+    "path": "sources/index-tts-2.5-native/tests/test_tail_fade.py",
+    "snapshot_sha256": null,
+    "distribution_sha256": "cf8b83a820fbb61c5b6cf7af79465893c0f1cc2b0769dad464516297620f796e",
+    "distribution_modified": true
   },
   {
     "path": "sources/index-tts-2.5-native/tests/test_v1.py",

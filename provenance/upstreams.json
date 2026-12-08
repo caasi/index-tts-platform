@@ -19,7 +19,7 @@
       "directory": "sources/index-tts-2.5-native",
       "upstream": "https://github.com/index-tts/index-tts",
       "snapshot_commit": "a371df7d0746a0ae7fdf075798b6b04e34a0132e",
-      "includes_local_modifications": false,
+      "includes_local_modifications": true,
       "comparison_base_commit": "a371df7d0746a0ae7fdf075798b6b04e34a0132e"
     }
   ],

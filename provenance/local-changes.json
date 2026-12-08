@@ -203,6 +203,36 @@
       "path": "vllm_omni/model_executor/stage_input_processors/indextts2.py",
       "comparison_base_commit": "a65e89cbd47fe7c9f39dba558200c0bc16a758f3",
       "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-native",
+      "path": "indextts/infer.py",
+      "comparison_base_commit": "a371df7d0746a0ae7fdf075798b6b04e34a0132e",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-native",
+      "path": "indextts/infer_v2.py",
+      "comparison_base_commit": "a371df7d0746a0ae7fdf075798b6b04e34a0132e",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-native",
+      "path": "indextts/infer_v2_5.py",
+      "comparison_base_commit": "a371df7d0746a0ae7fdf075798b6b04e34a0132e",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-native",
+      "path": "indextts/utils/common.py",
+      "comparison_base_commit": "a371df7d0746a0ae7fdf075798b6b04e34a0132e",
+      "category": "inference_or_regression_change"
+    },
+    {
+      "source": "sources/index-tts-2.5-native",
+      "path": "tests/test_tail_fade.py",
+      "comparison_base_commit": "a371df7d0746a0ae7fdf075798b6b04e34a0132e",
+      "category": "inference_or_regression_change"
     }
   ],
   "distribution_changes": [
